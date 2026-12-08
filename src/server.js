@@ -1,5 +1,6 @@
 import express, { json } from "express";
 import { config } from "dotenv";
+import { logger } from "./middleware/logger.js";
 
 // Load new variables
 config();
@@ -9,6 +10,7 @@ const app = express();
 
 // Middleware
 app.use(express.json());
+app.use(logger)
 
 // Define a Port
 const PORT = process.env.PORT;
@@ -26,7 +28,6 @@ const PRODUCTS = [
 
 // Register Endpoints
 app.get("/", (req, res) => {
-   console.log(`Got a request from ${req.path}`);
 
    // send a response
    res.send("Hello World");
@@ -34,21 +35,17 @@ app.get("/", (req, res) => {
 
 // Check for server health
 app.get("/health", (req, res) => {
-   console.log(`Got a health check from ${req.path}`);
 
    // send a response
    res.send("I'm OK");
 });
 
 app.get("/products", (req, res) => {
-   console.log(`Got a product check from ${req.path}`);
 
    res.json(PRODUCTS);
 });
 
-app.get("/products/:id", (res, req) => {
-   console.log(`Got a product check from ${req.path}`);
-
+app.get("/products/:id", (req, res) => {
    // extract id from request parameters
    const { id } = req.params;
 

@@ -1,4 +1,8 @@
 import express, { json } from "express";
+import { config } from "dotenv";
+
+// Load new variables
+config();
 
 // Create a server
 const app = express();
@@ -7,7 +11,12 @@ const app = express();
 app.use(express.json());
 
 // Define a Port
-const PORT = 3001;
+const PORT = process.env.PORT;
+
+if (!PORT) {
+   console.error('PORT is not defined in the environment variables.')
+   process.exit(1)
+}
 
 const PRODUCTS = [
    { id: 1, name: "MacBook Air", price: 300 },
@@ -70,7 +79,7 @@ app.patch("/products/:id", (req, res) => {
    const { id } = req.params;
 
    // Get the product from req.body
-   const {name, price} = req.body;
+   const { name, price } = req.body;
 
    // Find a product that matches the request id
    const foundProduct = PRODUCTS.find((product) => product.id == id);
@@ -78,13 +87,12 @@ app.patch("/products/:id", (req, res) => {
    // Update the product
 
    if (name) {
-    foundProduct.name = name;
+      foundProduct.name = name;
    }
-   
+
    if (price) {
-     foundProduct.price = price;
+      foundProduct.price = price;
    }
-  
 
    // Send back the found product
    res.send(foundProduct);

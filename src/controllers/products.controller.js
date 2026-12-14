@@ -1,21 +1,18 @@
-import express from "express"
-
 const PRODUCTS = [
    { id: 1, name: "MacBook Air", price: 300 },
    { id: 2, name: "MacBook Air", price: 300 },
    { id: 3, name: "MacBook Air", price: 300 },
 ];
 
-// Declare a router
-const router = express.Router()
 
-
-router.get("/", (req, res) => {
-
+// Get all products
+export const getAllProducts = (req, res) => {
+    // Get back the products
    res.json(PRODUCTS);
-});
+}
 
-router.get("/:id", (req, res) => {
+// Get products by id
+export const getProductById = (req, res) => {
    // extract id from request parameters
    const { id } = req.params;
 
@@ -24,9 +21,10 @@ router.get("/:id", (req, res) => {
 
    // Send back the found product
    res.send(foundProduct);
-});
+}
 
-router.post("/", (req, res) => {
+// Add a new product
+export const addNewProduct =  (req, res) => {
    // Get the product from req
    const product = req.body;
 
@@ -38,10 +36,10 @@ router.post("/", (req, res) => {
 
    // Send back the created product
    res.send(product);
-});
+}
 
-// Update a product
-router.patch("/:id", (req, res) => {
+// Update a product by id
+export const updateProductById = (req, res) => {
    // Get the id from the request parameters
    const { id } = req.params;
 
@@ -63,6 +61,4 @@ router.patch("/:id", (req, res) => {
 
    // Send back the found product
    res.send(foundProduct);
-});
-
-export default router;
+}

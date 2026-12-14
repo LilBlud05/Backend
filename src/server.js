@@ -1,7 +1,7 @@
 import express, { json } from "express";
 import { config } from "dotenv";
 import { logger } from "./middleware/logger.js";
-import productRouter from './routes/product.js'
+import productRouter from './routes/products.routes.js'
 
 // Load new variables
 config();

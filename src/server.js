@@ -2,6 +2,7 @@ import express, { json } from "express";
 import { config } from "dotenv";
 import { logger } from "./middleware/logger.js";
 import productRouter from './routes/products.routes.js'
+import userRouter from './routes/users.routes.js'
 
 // Load new variables
 config();
@@ -39,6 +40,9 @@ app.get("/health", (req, res) => {
 
 // Define the product router
 app.use("/products", productRouter)
+
+// Define the user router
+app.use('/users', userRouter)
 
 // Listen to incoming request on the specified port
 app.listen(PORT, () => {

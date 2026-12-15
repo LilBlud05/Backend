@@ -1,0 +1,24 @@
+info:
+   name: add user
+   type: http
+   seq: 1
+
+http:
+   method: POST
+   url: "{{base_url}}/users"
+   body:
+      type: json
+      data: |-
+         {
+           "name": "Isa",
+           "email": "Isa2000@gmail.com",
+           "password": "1234234"
+         }
+   auth: inherit
+
+settings:
+   encodeUrl: true
+   timeout: 0
+   followRedirects: true
+   maxRedirects: 5
+   forwardAuthorizationHeader: true

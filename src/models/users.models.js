@@ -4,7 +4,7 @@ const prisma = new PrismaClient()
 
 // Find all users
 export const findUsers = async () => {
-    const users = await prisma.user.findmany({
+    const users = await prisma.user.findMany({
         select: {
             id: true,
             name: true,

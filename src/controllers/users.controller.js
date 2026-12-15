@@ -53,7 +53,7 @@ export const deleteUser = async (req, res) => {
 
     const {id} = req.params
 
-    const deletedUser = await deleteUserByIdUserById(id, user)
+    const deletedUser = await deleteUserById(id)
 
     res.send(deletedUser)
 }

@@ -1,0 +1,26 @@
+info:
+   name: update user
+   type: http
+   seq: 1
+
+http:
+   method: PATCH
+   url: "{{base_url}}/users/:id"
+   params:
+      - name: id
+        value: 68d79801-4286-47f5-9b07-7589db49eaf7
+        type: path
+   body:
+      type: json
+      data: |-
+         {
+           "name": "Musa"
+         }
+   auth: inherit
+
+settings:
+   encodeUrl: true
+   timeout: 0
+   followRedirects: true
+   maxRedirects: 5
+   forwardAuthorizationHeader: true

@@ -1,3 +1,4 @@
+import bcrypt from "bcryptjs"
 import { createUser, deleteUserById, findUsers, findUsersByEmail, findUsersById, updateUserById } from "../models/users.models.js"
 
 // GET ALL USERS
@@ -30,6 +31,9 @@ export const getUserByEmail = async (req, res) => {
 // GET NEW USER
 export const getNewUser = async (req, res) => {
     const user = req.body
+
+    const SALT = process.env.SALT
+    user.password = await bcrypt.hash(user.password, Number(SALT))
 
     const newUser = await createUser(user)
 

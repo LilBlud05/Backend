@@ -3,6 +3,7 @@ import { config } from "dotenv";
 import { logger } from "./middleware/logger.js";
 import productRouter from './routes/products.routes.js'
 import userRouter from './routes/users.routes.js'
+import authRouter from './routes/auth.route.js'
 
 // Load new variables
 config();
@@ -43,6 +44,9 @@ app.use("/products", productRouter)
 
 // Define the user router
 app.use('/users', userRouter)
+
+// Define the auth router
+app.use('/auth', authRouter)
 
 // Listen to incoming request on the specified port
 app.listen(PORT, () => {
